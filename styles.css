@@ -185,6 +185,15 @@ p.subtitle {
   font-size: 0.95rem;
 }
 
+.punto{
+  list-style: none;
+}
+
+.vinculo{
+  text-decoration: none;
+  color: white;
+}
+
 .example-box strong {
   color: var(--neon-pink);
   display: block;
