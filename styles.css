@@ -185,13 +185,17 @@ p.subtitle {
   font-size: 0.95rem;
 }
 
-.punto{
+ul{
   list-style: none;
 }
 
 .vinculo{
   text-decoration: none;
   color: white;
+}
+
+.vinculo:hover{
+  color: var(--neon-cyan);
 }
 
 .example-box strong {
