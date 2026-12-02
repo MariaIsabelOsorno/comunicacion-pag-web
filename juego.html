@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 3: Comunicación No Verbal & Juego | ComunicaTech</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo"><span>Tech Comunicación</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="tema1-funciones.html">1. Funciones del Lenguaje</a></li>
+        <li><a href="tema2-tipos.html">2. Tipos de Comunicación</a></li>
+        <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
+        <li><a href="juego.html" class="active">4. Juego</a></li>
+        <li><a href="team.html">5. Team</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- JUEGO INTERACTIVO -->
+    <section id="juego-interactivo" class="game-container">
+      <div class="game-header">
+        <span style="color: var(--neon-pink); font-weight: 800;">🎮 RETO INTERACTIVO</span>
+        <span class="score-badge">Puntos: <span id="score">0</span> / 80</span>
+      </div>
+
+      <div id="quiz-area">
+        <p style="color: var(--neon-yellow); font-family: 'Fira Code', monospace; margin-bottom: 0.5rem;" id="question-counter">Pregunta 1 de 8</p>
+        <div class="question-box" id="question-text">Cargando pregunta...</div>
+        <div class="options-grid" id="options-container"></div>
+        <div class="feedback-msg" id="feedback"></div>
+        <button class="btn btn-primary" id="next-btn" style="display: none;" onclick="nextQuestion()">Siguiente Pregunta →</button>
+      </div>
+
+      <div id="result-area" style="display: none;">
+        <h2 style="justify-content: center; font-size: 2.2rem;">🏆 ¡Misión Completada!</h2>
+        <p style="font-size: 1.3rem; margin: 1rem 0;" id="final-score-text"></p>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;" id="final-rank-text"></p>
+        <button class="btn btn-primary" onclick="restartGame()">🔄 Jugar de nuevo</button>
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN -->
+    <div class="page-nav">
+      <a href="tema3-noverbal.html" class="btn btn-secondary">← Anterior: Comunicación no verbal</a>
+      <a href="team.html" class="btn btn-primary">Siguiente: Tema 5 - Team →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Creado por: <strong>Zuley Karina Eusses</strong>, <strong>María Isabel Osorno</strong> y <strong>José Fernando</strong> • Ficha 3606077 SENA</p>
+  </footer>
+
+  <!-- LÓGICA DEL JUEGO INTERACTIVO -->
+  <script>
+    const questions = [
+      {
+        question: "1. En un proyecto de software, un compañero te dice: 'Haz el código como quieras, total nunca me escuchan'. ¿Qué estilo de comunicación usa?",
+        options: ["Asertiva", "Pasivo-Agresiva", "Agresiva", "Referencial"],
+        correct: 1,
+        explanation: "¡Exacto! No expresa su molestia directamente, sino mediante ironía e indirectas."
+      },
+      {
+        question: "2. ¿Qué función del lenguaje se centra en el RECEPTOR buscando que realice una acción o tome una decisión?",
+        options: ["Función Poética", "Función Fática", "Función Apelativa", "Función Metalingüística"],
+        correct: 2,
+        explanation: "¡Correcto! La función apelativa o conativa busca influir o convocar a la acción del receptor."
+      },
+      {
+        question: "3. En la película 'El Abuelo', Yulia dice 'te apoyo' pero con un tono de voz molesto y tenso. ¿Qué elemento no verbal destaca ahí?",
+        options: ["Proxemia", "Paralenguaje", "Vestimenta", "Emblemas"],
+        correct: 1,
+        explanation: "¡Muy bien! El paralenguaje estudia el tono, ritmo e inflexiones de la voz más allá de las palabras."
+      },
+      {
+        question: "4. Un cliente pide cambiar toda la base de datos un día antes de la entrega. ¿Cuál es la respuesta ASERTIVA?",
+        options: [
+          "Bueno, me trasnocho hoy aunque me enferme.",
+          "¡Usted está loco, eso es imposible!",
+          "Podemos hacer el cambio, pero necesitamos mover la entrega 3 días para asegurar calidad.",
+          "Claro, como siempre cambian todo a última hora..."
+        ],
+        correct: 2,
+        explanation: "¡Excelente! Pones límites claros, propones soluciones y respetas tanto tu trabajo como al cliente."
+      },
+      {
+        question: "5. Cuando los guardias hacen una seña con la mano indicando 'salga y espere afuera' sin decir una palabra, usan un:",
+        options: ["Emblema", "Protocolo", "Saludo", "Paralenguaje"],
+        correct: 0,
+        explanation: "¡Acertaste! Un emblema es un gesto cultural claro que equivale a una palabra o frase exacta."
+      },
+      {
+        question: "6. En la llamada de equipo preguntas: '¿Aló, me escuchan bien antes de compartir pantalla?'. ¿Qué función del lenguaje aplicas?",
+        options: ["Emotiva", "Fática", "Poética", "Referencial"],
+        correct: 1,
+        explanation: "¡Así es! La función fática verifica que el canal de comunicación esté abierto y funcionando."
+      },
+      {
+        question: "7. ¿Cuál es la diferencia principal entre la comunicación agresiva y la pasiva?",
+        options: [
+          "La agresiva no respeta los derechos de los demás; la pasiva olvida los derechos propios.",
+          "La agresiva usa preguntas y la pasiva usa órdenes.",
+          "No tienen ninguna diferencia.",
+          "La pasiva grita y la agresiva guarda silencio."
+        ],
+        correct: 0,
+        explanation: "¡Correcto! El agresivo atropella al otro, mientras el pasivo se anula a sí mismo."
+      },
+      {
+        question: "8. Ese gesto facial rapidísimo e involuntario que dura menos de un segundo cuando alguien siente enojo o rechazo se llama:",
+        options: ["Protocolo", "Ademán", "Microexpresión", "Kinesis"],
+        correct: 2,
+        explanation: "¡Genial! Las microexpresiones son reacciones faciales involuntarias ante emociones fuertes."
+      }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = questions[currentIdx];
+      document.getElementById("question-counter").textContent = `Pregunta ${currentIdx + 1} de ${questions.length}`;
+      document.getElementById("question-text").textContent = q.question;
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("feedback").style.background = "transparent";
+      document.getElementById("next-btn").style.display = "none";
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(index, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+      const q = questions[currentIdx];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById("feedback");
+
+      if (selectedIndex === q.correct) {
+        btnElement.classList.add("correct");
+        score += 10;
+        document.getElementById("score").textContent = score;
+        feedback.textContent = "✅ " + q.explanation;
+        feedback.style.background = "rgba(0, 245, 212, 0.15)";
+        feedback.style.color = "#00f5d4";
+      } else {
+        btnElement.classList.add("wrong");
+        allBtns[q.correct].classList.add("correct");
+        feedback.textContent = "❌ ¡Casi! " + q.explanation;
+        feedback.style.background = "rgba(241, 91, 181, 0.15)";
+        feedback.style.color = "#f15bb5";
+      }
+
+      document.getElementById("next-btn").style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      currentIdx++;
+      if (currentIdx < questions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById("quiz-area").style.display = "none";
+      document.getElementById("result-area").style.display = "block";
+      document.getElementById("final-score-text").textContent = `Obtuviste ${score} de ${questions.length * 10} puntos`;
+
+      let rank = "";
+      if (score === 80) rank = "🌟 Nivel: Arquitecto Senior de la Comunicación Asertiva. ¡Puntaje perfecto!";
+      else if (score >= 60) rank = "🚀 Nivel: Desarrollador Asertivo. ¡Dominas muy bien los conceptos!";
+      else rank = "💡 Nivel: Aprendiz en Entrenamiento. ¡Repasa las tarjetas y vuelve a intentarlo!";
+
+      document.getElementById("final-rank-text").textContent = rank;
+    }
+
+    function restartGame() {
+      currentIdx = 0;
+      score = 0;
+      document.getElementById("score").textContent = score;
+      document.getElementById("quiz-area").style.display = "block";
+      document.getElementById("result-area").style.display = "none";
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
