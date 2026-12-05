@@ -10,16 +10,19 @@
 
   <header>
     <a href="index.html" class="logo"><span>Tech Comunicación</span></a>
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="tema1-funciones.html">1. Funciones del Lenguaje</a></li>
-        <li><a href="tema2-tipos.html">2. Tipos de Comunicación</a></li>
-        <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
-        <li><a href="juego.html">4. Juego</a></li>
-        <li><a href="team.html" class="active">5. Team</a></li>
-      </ul>
-    </nav>
+    <div class="nav-controls">
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tema1-funciones.html">1. Funciones y Modelos</a></li>
+          <li><a href="tema2-tipos.html">2. Tipos, Estilos y Formas</a></li>
+          <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
+          <li><a href="juego.html">4. Juego</a></li>
+          <li><a href="team.html" class="active">5. Team</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-btn" onclick="toggleTheme()">☀️ Fondo claro</button>
+    </div>
   </header>
 
   <main class="container">
@@ -115,6 +118,22 @@
     <p>Proyecto Formativo SENA • Competencia: Desarrollar procesos de comunicación eficaces y efectivos</p>
     <p style="margin-top: 0.5rem;">Creado por: <strong>María Isabel Osorno</strong>, <strong>Zuley Karina Eusses</strong> y <strong>José Ricardo Bermeo</strong> • Ficha 3606077 SENA</p>
   </footer>
+
+  <script>
+    function applySavedTheme() {
+      if (localStorage.getItem("themeMode") === "light") {
+        document.body.classList.add("light-mode");
+        const btn = document.getElementById("themeToggle");
+        if (btn) btn.textContent = "🌙 Fondo oscuro";
+      }
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      localStorage.setItem("themeMode", isLight ? "light" : "dark");
+      document.getElementById("themeToggle").textContent = isLight ? "🌙 Fondo oscuro" : "☀️ Fondo claro";
+    }
+    applySavedTheme();
+  </script>
 
 </body>
 </html>

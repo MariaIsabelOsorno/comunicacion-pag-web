@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tema 2: Tipos de Comunicación | ComunicaTech</title>
+  <title>Tema 2: Tipos, Estilos y Formas | ComunicaTech</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <header>
     <a href="index.html" class="logo"><span>Tech Comunicación</span></a>
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="tema1-funciones.html">1. Funciones del Lenguaje</a></li>
-        <li><a href="tema2-tipos.html" class="active">2. Tipos de Comunicación</a></li>
-        <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
-        <li><a href="juego.html">4. Juego</a></li>
-        <li><a href="team.html">5. Team</a></li>
-      </ul>
-    </nav>
+    <div class="nav-controls">
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tema1-funciones.html">1. Funciones y Modelos</a></li>
+          <li><a href="tema2-tipos.html" class="active">2. Tipos, Estilos y Formas</a></li>
+          <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
+          <li><a href="juego.html">4. Juego</a></li>
+          <li><a href="team.html">5. Team</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-btn" onclick="toggleTheme()">☀️ Fondo claro</button>
+    </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="badge">MÓDULO 02 • ESTILOS DE INTERACCIÓN</span>
-      <h1>Los 4 Tipos de Comunicación</h1>
+      <span class="badge">MÓDULO 02 • TIPOS, ESTILOS Y FORMAS</span>
+      <h1>Tipos, Estilos y Formas de Comunicación</h1>
       <p class="subtitle">
-        Todos los días elegimos cómo reaccionar frente a los demás. Conoce los cuatro estilos de comunicación, sus ejemplos cotidianos y nuestra reflexión del reto visto en formación.
+        Conoce los estilos (incluida la comunicación por impulso), los tipos y formas de interacción, el laboratorio de personajes y los tres retos individuales de nuestro equipo.
       </p>
     </section>
 
-    <!-- LOS 4 TIPOS -->
+    <!-- ESTILOS DE COMUNICACIÓN (INCLUYE COMUNICACIÓN POR IMPULSO) -->
     <section style="margin-bottom: 3.5rem;">
       <h2>🎭 Estilos en nuestra interacción cotidiana</h2>
       <div class="grid">
@@ -74,6 +77,49 @@
             Responder con ironía: "Haz lo que quieras, total nunca me haces caso."
           </div>
         </div>
+
+        <div class="card" style="border-color: var(--neon-yellow);">
+          <span class="card-tag">RESPUESTA SIN PAUSA</span>
+          <h3>5. Comunicación por Impulso</h3>
+          <p>Se da cuando reaccionas de inmediato movido por una emoción fuerte o prisa del momento (rabia, afán, molestia o euforia), sin detenerte a pensar cómo afectará el mensaje.</p>
+          <div class="example-box">
+            <strong>Ejemplo fácil:</strong>
+            Escribir o responder de golpe en un chat grupal apenas lees algo que te molesta, antes de verificar los hechos con calma.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPOS Y FORMAS DE COMUNICACIÓN -->
+    <section style="margin-bottom: 3.5rem;">
+      <h2>🗂️ Tipos y Formas de Comunicación</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag">TIPOS POR MEDIO</span>
+          <h3>Verbal (Oral / Escrita) y No Verbal</h3>
+          <p>La <strong>verbal</strong> emplea palabras habladas o escritas; la <strong>no verbal</strong> comunica mediante gestos, postura, tono de voz, distancia y entorno.</p>
+          <div class="example-box">
+            <strong>Ejemplo:</strong> Exponer un avance en voz alta (oral), redactar el informe (escrito) y acompañar con contacto visual respetuoso (no verbal).
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">FORMAS POR CONTEXTO</span>
+          <h3>Formal e Informal</h3>
+          <p>La <strong>formal</strong> respeta normas protocolarias y vocabulario cuidado; la <strong>informal</strong> es espontánea y cercana entre personas con confianza.</p>
+          <div class="example-box">
+            <strong>Ejemplo:</strong> Presentar un informe técnico formal a la instructora frente a coordinar un detalle rápido con un compañero.
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">FORMAS POR INTENCIÓN</span>
+          <h3>Directa e Indirecta</h3>
+          <p>La <strong>directa</strong> plantea el mensaje de frente y sin rodeos; la <strong>indirecta</strong> sugiere o insinúa sin decirlo explícitamente.</p>
+          <div class="example-box">
+            <strong>Ejemplo:</strong> Decir "Hoy no podré conectarme a las 7:00 p. m." (directa) en lugar de insinuar que estás cansado.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -81,7 +127,7 @@
     <section style="margin-bottom: 3.5rem;">
       <h2>🎬 Laboratorio de Personajes (Taller Formativo)</h2>
       <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Haz clic en cada película para descubrir cómo analizamos el estilo comunicativo de sus personajes:</p>
-      
+
       <details>
         <summary>🔴 Los Increíbles (El jefe Sr. Huph) → Estilo Agresivo</summary>
         <p><strong>Análisis:</strong> Impone su autoridad sin escuchar las razones humanas de Bob, interrumpe y prioriza únicamente sus intereses ignorando los derechos y el bienestar de los demás.</p>
@@ -103,30 +149,55 @@
       </details>
     </section>
 
-    <!-- REFLEXIÓN DEL RETO PUESTO EN FORMACIÓN -->
+    <!-- 3 RETOS REALISTAS (UNO POR INTEGRANTE) -->
     <section>
-      <h2>🧠 Reflexión del Reto: Tipos de Comunicación</h2>
-      <div class="card" style="border-left: 5px solid var(--neon-purple);">
-        <h3>¿Qué nos dejó el reto de identificar y practicar los tipos de comunicación?</h3>
-        <p style="margin-top: 0.8rem; margin-bottom: 1rem;">
-          Al enfrentar el reto en formación, descubrimos que <strong>la diferencia entre la comunicación pasiva y la agresiva está en el respeto por los derechos</strong>: mientras el pasivo renuncia a sus propios derechos, el agresivo atropella los derechos de los demás.
-        </p>
-        <p>
-          El verdadero desafío no fue memorizar definiciones, sino darnos cuenta de cómo en momentos de estrés académico o laboral solemos caer en respuestas pasivo-agresivas (como el sarcasmo) o pasivas (callar dudas por pena). Practicar las <strong>6 claves de la asertividad</strong> —hablar en primera persona ("Yo siento/necesito"), mantener escucha activa, controlar nuestra postura y preparar conversaciones difíciles— nos dio una herramienta real para trabajar en equipos de desarrollo sin toxicidad.
-        </p>
-      </div>
+      <h2>🎯 Retos del Equipo: Por Qué Cuesta Comunicarse con Alguien en Específico</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.2rem;">
+        Cada integrante planteó su reto personal para identificar el origen real de una dificultad al comunicarse con una persona específica:
+      </p>
+
+      <details open>
+        <summary>👩🏻‍💻 Reto de María Isabel Osorno — Dificultad al pedir aclaraciones a un compañero muy apresurado</summary>
+        <p><strong>El porqué de la dificultad:</strong> Cuando hablo con un compañero que explica todo muy rápido y bajo presión, me cuesta frenarlo para pedir un ejemplo o repetir un paso. El origen no es falta de conocimiento, sino el <strong>choque de ritmos y la comunicación por impulso/prisa</strong> al dar instrucciones resumidas, lo que me hace dudar si interrumpir o callar. Al identificarlo, pedí pausas breves con respeto para confirmar acuerdos antes de avanzar.</p>
+      </details>
+
+      <details>
+        <summary>👩🏽‍💻 Reto de Zuley Karina Eusses — Dificultad para plantear un desacuerdo a alguien cercano</summary>
+        <p><strong>El porqué de la dificultad:</strong> Al notar un desacuerdo con una compañera o persona de confianza, solía postergar decirlo para no generar incomodidad. Descubrí que el porqué estaba en el <strong>temor a que la otra persona lo tome como un ataque o se sienta herida</strong>, lo que me llevaba a ceder en silencio. Identificar esa barrera me permitió expresar mi punto con calma y enfocada en soluciones conjuntas.</p>
+      </details>
+
+      <details>
+        <summary>👨🏻‍💻 Reto de José Ricardo Bermeo — Dificultad al interpretar respuestas breves por mensajería</summary>
+        <p><strong>El porqué de la dificultad:</strong> Cuando un compañero o integrante responde de forma muy corta o seca por chat durante una jornada cargada, a veces surge la duda de si hay molestia detrás. El porqué radica en la <strong>falta de señales no verbales (tono y gestos) en el texto escrito</strong> y en asumir intenciones sin preguntar. Confirmar con claridad evita malentendidos innecesarios.</p>
+      </details>
     </section>
 
     <!-- NAVEGACIÓN -->
     <div class="page-nav">
-      <a href="tema1-funciones.html" class="btn btn-secondary">← Anterior: Funciones del Lenguaje</a>
-      <a href="tema3-noverbal.html" class="btn btn-primary">Siguiente: Tema 3 - No Verbal →</a>
+      <a href="tema1-funciones.html" class="btn btn-secondary">← Anterior: Funciones y Modelos</a>
+      <a href="tema3-noverbal.html" class="btn btn-primary">Siguiente: Tema 3 - Comunicación No Verbal →</a>
     </div>
   </main>
 
   <footer>
     <p>Creado por: <strong>María Isabel Osorno</strong>, <strong>Zuley Karina Eusses</strong> y <strong>José Ricardo Bermeo</strong> • Ficha 3606077 SENA</p>
   </footer>
+
+  <script>
+    function applySavedTheme() {
+      if (localStorage.getItem("themeMode") === "light") {
+        document.body.classList.add("light-mode");
+        const btn = document.getElementById("themeToggle");
+        if (btn) btn.textContent = "🌙 Fondo oscuro";
+      }
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      localStorage.setItem("themeMode", isLight ? "light" : "dark");
+      document.getElementById("themeToggle").textContent = isLight ? "🌙 Fondo oscuro" : "☀️ Fondo claro";
+    }
+    applySavedTheme();
+  </script>
 
 </body>
 </html>

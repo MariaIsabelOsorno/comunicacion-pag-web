@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tema 3: Comunicación No Verbal & Juego | ComunicaTech</title>
+  <title>Tema 3: Comunicación No Verbal | ComunicaTech</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <header>
     <a href="index.html" class="logo"><span>Tech Comunicación</span></a>
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="tema1-funciones.html">1. Funciones del Lenguaje</a></li>
-        <li><a href="tema2-tipos.html">2. Tipos de Comunicación</a></li>
-        <li><a href="tema3-noverbal.html" class="active">3. No Verbal</a></li>
-        <li><a href="juego.html">4. Juego</a></li>
-        <li><a href="team.html">5. Team</a></li>
-      </ul>
-    </nav>
+    <div class="nav-controls">
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tema1-funciones.html">1. Funciones y Modelos</a></li>
+          <li><a href="tema2-tipos.html">2. Tipos, Estilos y Formas</a></li>
+          <li><a href="tema3-noverbal.html" class="active">3. No Verbal</a></li>
+          <li><a href="juego.html">4. Juego</a></li>
+          <li><a href="team.html">5. Team</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-btn" onclick="toggleTheme()">☀️ Fondo claro</button>
+    </div>
   </header>
 
   <main class="container">
@@ -29,6 +32,11 @@
       <p class="subtitle">
         El cuerpo habla incluso cuando guardamos silencio. Explora los 9 elementos no verbales analizados en la película <em>"El Abuelo"</em> y pon a prueba todo lo aprendido en nuestro juego interactivo.
       </p>
+      <div style="margin-top: 1.5rem;">
+        <a href="https://romance.lamariluna.com/el-abuelo-pelicula-completa/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          🎬 Ver película "El Abuelo" aquí
+        </a>
+      </div>
     </section>
 
     <!-- LOS 9 ELEMENTOS -->
@@ -127,9 +135,19 @@
       </div>
     </section>
 
+    <!-- INVITACIÓN MOTIVADORA A LA SECCIÓN DEL JUEGO -->
+    <section class="game-banner">
+      <span class="badge">RETO INTERACTIVO INDEPENDIENTE</span>
+      <h2 style="justify-content: center; margin-bottom: 0.6rem;">⚡ ¡Probemos tus conocimientos!</h2>
+      <p class="subtitle" style="margin-bottom: 1.5rem;">
+        ¿Listo para demostrar qué tanto dominas las funciones, modelos, estilos, impulso y lenguaje no verbal? Salta a nuestra sección de juego y pon a prueba tu mente.
+      </p>
+      <a href="juego.html" class="btn btn-primary">🎮 ¡Probemos tus conocimientos! Ir al Juego</a>
+    </section>
+
     <!-- NAVEGACIÓN -->
     <div class="page-nav">
-      <a href="tema2-tipos.html" class="btn btn-secondary">← Anterior: Tipos de Comunicación</a>
+      <a href="tema2-tipos.html" class="btn btn-secondary">← Anterior: Tipos, Estilos y Formas</a>
       <a href="juego.html" class="btn btn-primary">Siguiente: Tema 4 - Juego →</a>
     </div>
   </main>
@@ -137,5 +155,22 @@
   <footer>
     <p>Creado por: <strong>María Isabel Osorno</strong>, <strong>Zuley Karina Eusses</strong> y <strong>José Ricardo Bermeo</strong> • Ficha 3606077 SENA</p>
   </footer>
+
+  <script>
+    function applySavedTheme() {
+      if (localStorage.getItem("themeMode") === "light") {
+        document.body.classList.add("light-mode");
+        const btn = document.getElementById("themeToggle");
+        if (btn) btn.textContent = "🌙 Fondo oscuro";
+      }
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      localStorage.setItem("themeMode", isLight ? "light" : "dark");
+      document.getElementById("themeToggle").textContent = isLight ? "🌙 Fondo oscuro" : "☀️ Fondo claro";
+    }
+    applySavedTheme();
+  </script>
+
 </body>
 </html>

@@ -10,20 +10,23 @@
 
   <header>
     <a href="index.html" class="logo"><span>Tech Comunicación</span></a>
-    <nav>
-      <ul>
-        <li><a href="index.html" class="active">Inicio</a></li>
-        <li><a href="tema1-funciones.html">1. Funciones del Lenguaje</a></li>
-        <li><a href="tema2-tipos.html">2. Tipos de Comunicación</a></li>
-        <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
-        <li><a href="juego.html">4. Juego</a></li>
-        <li><a href="team.html">5. Team</a></li>
-      </ul>
-    </nav>
+    <div class="nav-controls">
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="tema1-funciones.html">1. Funciones y Modelos</a></li>
+          <li><a href="tema2-tipos.html">2. Tipos, Estilos y Formas</a></li>
+          <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
+          <li><a href="juego.html">4. Juego</a></li>
+          <li><a href="team.html">5. Team</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-btn" onclick="toggleTheme()">☀️ Fondo claro</button>
+    </div>
   </header>
 
   <main class="container">
-  
+
     <!-- INTRODUCCIÓN EN NUESTRAS PALABRAS -->
     <section style="margin-bottom: 3.5rem;">
       <h2>💡 ¿Qué es la comunicación y por qué es vital para nosotros?</h2>
@@ -34,6 +37,78 @@
         <p style="font-size: 1.08rem; color: var(--text-muted);">
           En el mundo del desarrollo de software, de nada sirve escribir el código más limpio si no sabemos escuchar lo que el cliente necesita, explicar un error técnico sin sonar arrogantes o negociar tiempos de entrega con respeto. <strong>La comunicación asertiva es el verdadero sistema operativo que mantiene funcionando a cualquier equipo tecnológico.</strong>
         </p>
+      </div>
+    </section>
+
+    <!-- LOS 4 PILARES DE LA COMUNICACIÓN -->
+    <section style="margin-bottom: 3.5rem;">
+      <h2>🏛️ Los 4 Pilares de la Comunicación</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag">PILAR 01</span>
+          <h3>Claridad</h3>
+          <p>Expresar las ideas de forma directa, ordenada y fácil de entender, evitando ambigüedades o rodeos innecesarios.</p>
+          <div class="example-box">
+            <strong>Ejemplo:</strong>
+            Indicar con exactitud qué falla y en qué pantalla ocurre, en lugar de decir "eso a veces se queda pegado".
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">PILAR 02</span>
+          <h3>Escucha Activa</h3>
+          <p>Prestar atención plena a quien habla, sin interrumpir ni sacar conclusiones apresuradas, verificando lo comprendido.</p>
+          <div class="example-box">
+            <strong>Ejemplo:</strong>
+            Resumir lo dicho por un compañero: "Entiendo que necesitas el formulario validado antes de conectar la base de datos".
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">PILAR 03</span>
+          <h3>Empatía</h3>
+          <p>Reconocer y comprender las emociones, el contexto y la perspectiva de la otra persona al dialogar.</p>
+          <div class="example-box">
+            <strong>Ejemplo:</strong>
+            Comprender la presión de un compañero cuando tiene varias entregas simultáneas y acordar apoyos realistas.
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">PILAR 04</span>
+          <h3>Coherencia y Retroalimentación</h3>
+          <p>Mantener correspondencia entre lo que decimos, sentimos y hacemos, ofreciendo comentarios respetuosos y útiles.</p>
+          <div class="example-box">
+            <strong>Ejemplo:</strong>
+            Cumplir con lo acordado en la reunión y dar observaciones constructivas sobre cómo mejorar una tarea.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIA ENTRE OBJETIVO Y SUBJETIVO -->
+    <section style="margin-bottom: 3.5rem;">
+      <h2>⚖️ Diferencia en la Comunicación: Objetivo vs. Subjetivo</h2>
+      <div class="grid">
+        <div class="card" style="border-color: var(--neon-cyan);">
+          <span class="card-tag">HECHOS VERIFICABLES • ES UN INFORME</span>
+          <h3>Comunicación Objetiva</h3>
+          <p>Presenta información real, medible y comprobable, sin opiniones personales ni juicios de valor. <strong>Lo objetivo es un informe</strong>: registra hechos tal como suceden.</p>
+          <div class="example-box">
+            <strong>Ejemplo (Informe objetivo):</strong>
+            "El módulo de registro completó 25 pruebas y presentó 1 error de validación cuando el campo de correo quedó vacío."
+          </div>
+        </div>
+
+        <div class="card" style="border-color: var(--neon-pink);">
+          <span class="card-tag">POSTURA Y SENTIR PERSONAL</span>
+          <h3>Comunicación Subjetiva</h3>
+          <p>Depende de las emociones, gustos, creencias o interpretaciones personales de quien emite el mensaje.</p>
+          <div class="example-box">
+            <strong>Ejemplo subjetivo:</strong>
+            "Siento que hoy el ambiente estuvo un poco pesado y me parece que la interfaz podría verse más bonita."
+          </div>
+        </div>
       </div>
     </section>
 
@@ -77,12 +152,11 @@
     <!-- BOTÓN SIGUIENTE -->
     <div class="page-nav">
       <span></span>
-      <a href="tema1-funciones.html" class="btn btn-primary">Siguiente: Tema 1 - Funciones del Lenguaje →</a>
+      <a href="tema1-funciones.html" class="btn btn-primary">Siguiente: Tema 1 - Funciones y Modelos →</a>
     </div>
   </main>
 
   <footer>
-     <!-- HERO -->
     <section class="hero">
       <span class="badge">SENA • Ficha 3606077 • Análisis y Desarrollo de Software</span>
       <h1>El Código detrás de la Comunicación Asertiva</h1>
@@ -93,6 +167,22 @@
     <p>Proyecto Formativo SENA • Competencia: Desarrollar procesos de comunicación eficaces y efectivos</p>
     <p style="margin-top: 0.5rem;">Creado por: <strong>María Isabel Osorno</strong>, <strong>Zuley Karina Eusses</strong> y <strong>José Ricardo Bermeo</strong> • Ficha 3606077 SENA</p>
   </footer>
+
+  <script>
+    function applySavedTheme() {
+      if (localStorage.getItem("themeMode") === "light") {
+        document.body.classList.add("light-mode");
+        const btn = document.getElementById("themeToggle");
+        if (btn) btn.textContent = "🌙 Fondo oscuro";
+      }
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      localStorage.setItem("themeMode", isLight ? "light" : "dark");
+      document.getElementById("themeToggle").textContent = isLight ? "🌙 Fondo oscuro" : "☀️ Fondo claro";
+    }
+    applySavedTheme();
+  </script>
 
 </body>
 </html>

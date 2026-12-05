@@ -3,26 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tema 3: Comunicación No Verbal & Juego | ComunicaTech</title>
+  <title>Juego Interactivo | ComunicaTech</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <header>
     <a href="index.html" class="logo"><span>Tech Comunicación</span></a>
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="tema1-funciones.html">1. Funciones del Lenguaje</a></li>
-        <li><a href="tema2-tipos.html">2. Tipos de Comunicación</a></li>
-        <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
-        <li><a href="juego.html" class="active">4. Juego</a></li>
-        <li><a href="team.html">5. Team</a></li>
-      </ul>
-    </nav>
+    <div class="nav-controls">
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tema1-funciones.html">1. Funciones y Modelos</a></li>
+          <li><a href="tema2-tipos.html">2. Tipos, Estilos y Formas</a></li>
+          <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
+          <li><a href="juego.html" class="active">4. Juego</a></li>
+          <li><a href="team.html">5. Team</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-btn" onclick="toggleTheme()">☀️ Fondo claro</button>
+    </div>
   </header>
 
   <main class="container">
+
+    <!-- INVITACIÓN MOTIVADORA SEPARADA PARA EL JUEGO -->
+    <section class="game-banner">
+      <span class="badge">ZONA GAMIFICADA ADSO</span>
+      <h1 style="font-size: 2.3rem;">¡Probemos tus conocimientos!</h1>
+      <p class="subtitle">
+        Acepta el reto, responde las preguntas sobre comunicación asertiva, impulso, objetivo vs. subjetivo, modelos y lenguaje no verbal, y descubre qué tan lejos llega tu puntaje.
+      </p>
+    </section>
 
     <!-- JUEGO INTERACTIVO -->
     <section id="juego-interactivo" class="game-container">
@@ -36,14 +48,14 @@
         <div class="question-box" id="question-text">Cargando pregunta...</div>
         <div class="options-grid" id="options-container"></div>
         <div class="feedback-msg" id="feedback"></div>
-        <button class="btn btn-primary" id="next-btn" style="display: none;" onclick="nextQuestion()">Siguiente Pregunta →</button>
+        <button type="button" class="btn btn-primary" id="next-btn" style="display: none;" onclick="nextQuestion()">Siguiente Pregunta →</button>
       </div>
 
       <div id="result-area" style="display: none;">
         <h2 style="justify-content: center; font-size: 2.2rem;">🏆 ¡Misión Completada!</h2>
         <p style="font-size: 1.3rem; margin: 1rem 0;" id="final-score-text"></p>
         <p style="color: var(--text-muted); margin-bottom: 2rem;" id="final-rank-text"></p>
-        <button class="btn btn-primary" onclick="restartGame()">🔄 Jugar de nuevo</button>
+        <button type="button" class="btn btn-primary" onclick="restartGame()">🔄 Jugar de nuevo</button>
       </div>
     </section>
 
@@ -68,10 +80,10 @@
         explanation: "¡Exacto! No expresa su molestia directamente, sino mediante ironía e indirectas."
       },
       {
-        question: "2. ¿Qué función del lenguaje se centra en el RECEPTOR buscando que realice una acción o tome una decisión?",
-        options: ["Función Poética", "Función Fática", "Función Apelativa", "Función Metalingüística"],
-        correct: 2,
-        explanation: "¡Correcto! La función apelativa o conativa busca influir o convocar a la acción del receptor."
+        question: "2. Responder de inmediato en caliente sin detenerte a pensar en el efecto del mensaje corresponde a:",
+        options: ["Comunicación por impulso", "Función metalingüística", "Proxemia", "Protocolo"],
+        correct: 0,
+        explanation: "¡Muy bien! La comunicación por impulso ocurre cuando reaccionas movido por la emoción o prisa sin analizar el impacto."
       },
       {
         question: "3. En la película 'El Abuelo', Yulia dice 'te apoyo' pero con un tono de voz molesto y tenso. ¿Qué elemento no verbal destaca ahí?",
@@ -80,15 +92,15 @@
         explanation: "¡Muy bien! El paralenguaje estudia el tono, ritmo e inflexiones de la voz más allá de las palabras."
       },
       {
-        question: "4. Un cliente pide cambiar toda la base de datos un día antes de la entrega. ¿Cuál es la respuesta ASERTIVA?",
+        question: "4. ¿Cuál de los siguientes ejemplos representa algo OBJETIVO (como un informe)?",
         options: [
-          "Bueno, me trasnocho hoy aunque me enferme.",
-          "¡Usted está loco, eso es imposible!",
-          "Podemos hacer el cambio, pero necesitamos mover la entrega 3 días para asegurar calidad.",
-          "Claro, como siempre cambian todo a última hora..."
+          "El informe registró 12 pruebas exitosas y 1 error en el botón de guardar.",
+          "Siento que el equipo está cansado y de mal genio.",
+          "Me parece que esta pantalla quedó súper linda.",
+          "Creo que el cliente va a reclamar sin razón."
         ],
-        correct: 2,
-        explanation: "¡Excelente! Pones límites claros, propones soluciones y respetas tanto tu trabajo como al cliente."
+        correct: 0,
+        explanation: "¡Excelente! Lo objetivo es como un informe: expone hechos verificables y medibles sin opiniones personales."
       },
       {
         question: "5. Cuando los guardias hacen una seña con la mano indicando 'salga y espere afuera' sin decir una palabra, usan un:",
@@ -103,15 +115,15 @@
         explanation: "¡Así es! La función fática verifica que el canal de comunicación esté abierto y funcionando."
       },
       {
-        question: "7. ¿Cuál es la diferencia principal entre la comunicación agresiva y la pasiva?",
+        question: "7. ¿Cuál de estos forma parte de los 4 pilares de la comunicación?",
         options: [
-          "La agresiva no respeta los derechos de los demás; la pasiva olvida los derechos propios.",
-          "La agresiva usa preguntas y la pasiva usa órdenes.",
-          "No tienen ninguna diferencia.",
-          "La pasiva grita y la agresiva guarda silencio."
+          "Claridad, escucha activa, empatía y coherencia/retroalimentación",
+          "Hablar rápido, interrumpir, juzgar y callar",
+          "Usar sarcasmo, evitar acuerdos y culpar a otros",
+          "Improvisar datos sin verificar"
         ],
         correct: 0,
-        explanation: "¡Correcto! El agresivo atropella al otro, mientras el pasivo se anula a sí mismo."
+        explanation: "¡Correcto! Esos pilares sostienen una comunicación clara, humana y efectiva."
       },
       {
         question: "8. Ese gesto facial rapidísimo e involuntario que dura menos de un segundo cuando alguien siente enojo o rechazo se llama:",
@@ -137,6 +149,7 @@
 
       q.options.forEach((opt, index) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "option-btn";
         btn.textContent = opt;
         btn.onclick = () => checkAnswer(index, btn);
@@ -157,13 +170,11 @@
         document.getElementById("score").textContent = score;
         feedback.textContent = "✅ " + q.explanation;
         feedback.style.background = "rgba(0, 245, 212, 0.15)";
-        feedback.style.color = "#00f5d4";
       } else {
         btnElement.classList.add("wrong");
         allBtns[q.correct].classList.add("correct");
         feedback.textContent = "❌ ¡Casi! " + q.explanation;
         feedback.style.background = "rgba(241, 91, 181, 0.15)";
-        feedback.style.color = "#f15bb5";
       }
 
       document.getElementById("next-btn").style.display = "inline-block";
@@ -200,6 +211,20 @@
       loadQuestion();
     }
 
+    function applySavedTheme() {
+      if (localStorage.getItem("themeMode") === "light") {
+        document.body.classList.add("light-mode");
+        const btn = document.getElementById("themeToggle");
+        if (btn) btn.textContent = "🌙 Fondo oscuro";
+      }
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      localStorage.setItem("themeMode", isLight ? "light" : "dark");
+      document.getElementById("themeToggle").textContent = isLight ? "🌙 Fondo oscuro" : "☀️ Fondo claro";
+    }
+
+    applySavedTheme();
     loadQuestion();
   </script>
 

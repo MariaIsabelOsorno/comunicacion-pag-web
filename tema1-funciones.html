@@ -3,32 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tema 1: Funciones del Lenguaje | ComunicaTech</title>
+  <title>Tema 1: Funciones y Modelos | ComunicaTech</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <header>
     <a href="index.html" class="logo"><span>Tech Comunicación</span></a>
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="tema1-funciones.html" class="active">1. Funciones del Lenguaje</a></li>
-        <li><a href="tema2-tipos.html">2. Tipos de Comunicación</a></li>
-        <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
-        <li><a href="juego.html">4. Juego</a></li>
-        <li><a href="team.html">5. Team</a></li>
-      </ul>
-    </nav>
+    <div class="nav-controls">
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tema1-funciones.html" class="active">1. Funciones y Modelos</a></li>
+          <li><a href="tema2-tipos.html">2. Tipos, Estilos y Formas</a></li>
+          <li><a href="tema3-noverbal.html">3. No Verbal</a></li>
+          <li><a href="juego.html">4. Juego</a></li>
+          <li><a href="team.html">5. Team</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-btn" onclick="toggleTheme()">☀️ Fondo claro</button>
+    </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="badge">MÓDULO 01 • ROMAN JAKOBSON</span>
-      <h1>Las Funciones del Lenguaje</h1>
+      <span class="badge">MÓDULO 01 • MODELOS Y FUNCIONES DEL LENGUAJE</span>
+      <h1>Modelo Tradicional, Modelo de Jakobson y Funciones</h1>
       <p class="subtitle">
-        Cuando hablamos o escribimos, siempre tenemos una intención: informar, emocionar, verificar conexión o lograr que alguien actúe. Aquí te explicamos las 6 funciones con énfasis en la Función Apelativa.
+        Cuando hablamos o escribimos, siempre tenemos una intención: informar, emocionar, verificar conexión o lograr que alguien actúe. Aquí te explicamos el modelo tradicional, el modelo de Jakobson de forma dinámica y las 6 funciones con énfasis en la Función Apelativa.
       </p>
+    </section>
+
+    <!-- DIAGRAMA DINÁMICO: MODELO TRADICIONAL VS MODELO DE JAKOBSON -->
+    <section style="margin-bottom: 3.5rem;">
+      <h2>🔄 Diagrama Dinámico: Modelo Tradicional y Modelo de Jakobson</h2>
+      <div class="diagram-box">
+        <p style="margin-bottom: 0.8rem;">
+          El <strong>modelo tradicional</strong> describe el intercambio básico donde un <em>Emisor</em> envía un <em>Mensaje</em> a un <em>Receptor</em> por un <em>Canal</em>. El <strong>modelo de Jakobson</strong> amplía ese esquema con 6 factores (<em>Emisor, Mensaje, Receptor, Canal, Código y Contexto</em>) y conecta cada uno con una <strong>función del lenguaje</strong>.
+        </p>
+        <p style="color: var(--neon-yellow); font-weight: 700; margin-bottom: 0.6rem;">
+          👇 Haz clic en cada elemento del diagrama para ver su rol y ejemplo:
+        </p>
+
+        <div class="diagram-flow">
+          <button type="button" class="diagram-node active-node" onclick="selectModelNode('emisor', this)">🗣️ Emisor</button>
+          <span class="diagram-arrow">➔</span>
+          <button type="button" class="diagram-node" onclick="selectModelNode('mensaje', this)">✉️ Mensaje</button>
+          <span class="diagram-arrow">➔</span>
+          <button type="button" class="diagram-node" onclick="selectModelNode('receptor', this)">👂 Receptor</button>
+          <span class="diagram-arrow">➔</span>
+          <button type="button" class="diagram-node" onclick="selectModelNode('canal', this)">📡 Canal</button>
+          <span class="diagram-arrow">➔</span>
+          <button type="button" class="diagram-node" onclick="selectModelNode('codigo', this)">🔤 Código</button>
+          <span class="diagram-arrow">➔</span>
+          <button type="button" class="diagram-node" onclick="selectModelNode('contexto', this)">🌍 Contexto</button>
+        </div>
+
+        <div class="diagram-detail" id="modelInfoBox">
+          <h3>🗣️ Emisor → Función Emotiva o Expresiva</h3>
+          <p><strong>Modelo tradicional:</strong> quien origina y envía el mensaje. <strong>Modelo de Jakobson:</strong> al centrarse en el emisor, predomina la <em>función emotiva</em> (emociones, opiniones o postura del hablante).</p>
+          <p style="margin-top: 0.4rem;"><strong>Ejemplo:</strong> "¡Qué alegría ver que el código compiló sin ningún error!"</p>
+        </div>
+      </div>
     </section>
 
     <!-- LAS 6 FUNCIONES -->
@@ -120,13 +156,73 @@
     <!-- NAVEGACIÓN -->
     <div class="page-nav">
       <a href="index.html" class="btn btn-secondary">← Anterior: Inicio</a>
-      <a href="tema2-tipos.html" class="btn btn-primary">Siguiente: Tema 2 - Tipos de Comunicación →</a>
+      <a href="tema2-tipos.html" class="btn btn-primary">Siguiente: Tema 2 - Tipos, Estilos y Formas →</a>
     </div>
   </main>
 
   <footer>
     <p>Creado por: <strong>María Isabel Osorno</strong>, <strong>Zuley Karina Eusses</strong> y <strong>José Ricardo Bermeo</strong> • Ficha 3606077 SENA</p>
   </footer>
+
+  <script>
+    const modelNodes = {
+      emisor: {
+        title: "🗣️ Emisor → Función Emotiva o Expresiva",
+        body: "<strong>Modelo tradicional:</strong> quien envía el mensaje. <strong>Modelo de Jakobson:</strong> se asocia con la <em>función emotiva</em> cuando expresa emociones, afecto o postura personal.",
+        example: "\"Me entusiasma mucho ver el avance que hemos logrado esta semana.\""
+      },
+      mensaje: {
+        title: "✉️ Mensaje → Función Poética",
+        body: "<strong>Modelo tradicional:</strong> la información o idea transmitida. <strong>Modelo de Jakobson:</strong> se relaciona con la <em>función poética</em> cuando se cuida el estilo, el ritmo o la forma creativa de decirlo.",
+        example: "\"Palabras claras construyen equipos fuertes.\""
+      },
+      receptor: {
+        title: "👂 Receptor → Función Apelativa o Conativa",
+        body: "<strong>Modelo tradicional:</strong> quien recibe e interpreta el mensaje. <strong>Modelo de Jakobson:</strong> se vincula con la <em>función apelativa</em> cuando busca influir o pedir una acción concreta.",
+        example: "\"Por favor, revisen el documento antes de la reunión de mañana.\""
+      },
+      canal: {
+        title: "📡 Canal → Función Fática",
+        body: "<strong>Modelo tradicional:</strong> el medio físico o digital por donde viaja el mensaje. <strong>Modelo de Jakobson:</strong> corresponde a la <em>función fática</em> para abrir, mantener o verificar la conexión.",
+        example: "\"¿Me escuchan bien? ¿Se ve compartida la pantalla?\""
+      },
+      codigo: {
+        title: "🔤 Código → Función Metalingüística",
+        body: "<strong>Modelo tradicional:</strong> el sistema de signos compartido (idioma, señales, términos técnicos). <strong>Modelo de Jakobson:</strong> activa la <em>función metalingüística</em> cuando se aclara el sentido de un término.",
+        example: "\"Cuando decimos 'asertividad', nos referimos a expresar ideas con respeto y firmeza.\""
+      },
+      contexto: {
+        title: "🌍 Contexto → Función Referencial",
+        body: "<strong>Modelo tradicional:</strong> la situación o realidad en la que ocurre la comunicación. <strong>Modelo de Jakobson:</strong> impulsa la <em>función referencial</em>, centrada en datos y hechos reales.",
+        example: "\"La sesión formativa comienza a las 8:00 a. m. en el aula asignada.\""
+      }
+    };
+
+    function selectModelNode(key, btn) {
+      document.querySelectorAll(".diagram-node").forEach(n => n.classList.remove("active-node"));
+      btn.classList.add("active-node");
+      const info = modelNodes[key];
+      document.getElementById("modelInfoBox").innerHTML = `
+        <h3>${info.title}</h3>
+        <p>${info.body}</p>
+        <p style="margin-top: 0.4rem;"><strong>Ejemplo:</strong> ${info.example}</p>
+      `;
+    }
+
+    function applySavedTheme() {
+      if (localStorage.getItem("themeMode") === "light") {
+        document.body.classList.add("light-mode");
+        const btn = document.getElementById("themeToggle");
+        if (btn) btn.textContent = "🌙 Fondo oscuro";
+      }
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      localStorage.setItem("themeMode", isLight ? "light" : "dark");
+      document.getElementById("themeToggle").textContent = isLight ? "🌙 Fondo oscuro" : "☀️ Fondo claro";
+    }
+    applySavedTheme();
+  </script>
 
 </body>
 </html>
