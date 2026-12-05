@@ -257,11 +257,6 @@ ul {
   text-decoration: underline;
 }
 
-.video{
-  width: 100%;
-  height: auto;
-}
-
 .example-box strong {
   color: var(--neon-pink);
   display: block;
